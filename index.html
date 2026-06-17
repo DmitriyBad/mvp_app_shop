@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Перекат - MVP мобільного додатку</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="demo-stage" aria-label="Демо мобільного додатку Перекат">
+      <section class="phone" aria-label="Перекат mobile app">
+        <div class="speaker" aria-hidden="true"></div>
+
+        <header class="app-header">
+          <div class="header-copy">
+            <span class="greeting">Добрий день, Олено</span>
+            <h1 data-page-title>Замовлення</h1>
+          </div>
+
+          <div class="header-actions">
+            <button class="cart-button" type="button" aria-label="Кошик" title="Кошик" data-screen-target="cart">
+              <svg aria-hidden="true"><use href="#icon-cart"></use></svg>
+              <span data-cart-badge>2</span>
+            </button>
+            <button class="user-button" type="button" aria-label="Профіль" title="Профіль" data-screen-target="profile">OK</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <section class="screen" data-screen="store" data-title="Магазин" aria-label="Магазин">
+            <div class="scroll-area">
+              <article class="store-hero">
+                <div>
+                  <span class="soft-label">Перекат Вінниця</span>
+                  <h2>Снасті з актуальною наявністю</h2>
+                  <p>Забирайте сьогодні з магазину або оформлюйте доставку по Україні.</p>
+                  <button class="primary-button" type="button" data-screen-target="catalog">До каталогу</button>
+                </div>
+              </article>
+
+              <div class="quick-grid" aria-label="Швидкі розділи">
+                <button type="button" data-screen-target="catalog">
+                  <span class="quick-icon">S</span>
+                  <strong>Спінінг</strong>
+                  <small>842 товари</small>
+                </button>
+                <button type="button" data-screen-target="catalog">
+                  <span class="quick-icon">F</span>
+                  <strong>Фідер</strong>
+                  <small>416 товарів</small>
+                </button>
+                <button type="button" data-screen-target="catalog">
+                  <span class="quick-icon">K</span>
+                  <strong>Короп</strong>
+                  <small>309 товарів</small>
+                </button>
+                <button type="button" data-screen-target="catalog">
+                  <span class="quick-icon">Z</span>
+                  <strong>Зима</strong>
+                  <small>188 товарів</small>
+                </button>
+              </div>
+
+              <div class="section-line">
+                <h2>Рекомендовано</h2>
+                <button type="button" data-screen-target="catalog">Усі</button>
+              </div>
+
+              <div class="mini-products">
+                <article class="mini-product">
+                  <span class="product-shot shot-lure"></span>
+                  <div>
+                    <strong>Джиг-риг Perekat Конус 5.2 г</strong>
+                    <small>Код 52806</small>
+                  </div>
+                  <b>149 грн</b>
+                </article>
+                <article class="mini-product">
+                  <span class="product-shot shot-reel"></span>
+                  <div>
+                    <strong>Котушка Favorite Arena 2500S</strong>
+                    <small>Є на Хмельницькому шосе</small>
+                  </div>
+                  <b>2 740 грн</b>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="catalog" data-title="Каталог" aria-label="Каталог">
+            <div class="scroll-area">
+              <label class="search-box">
+                <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+                <input type="search" value="джиг" aria-label="Пошук товару" />
+              </label>
+
+              <div class="category-row" aria-label="Категорії">
+                <button class="active" type="button">Джиг</button>
+                <button type="button">Вудилища</button>
+                <button type="button">Котушки</button>
+                <button type="button">Шнури</button>
+              </div>
+
+              <article class="catalog-card">
+                <span class="product-shot shot-lure"></span>
+                <div>
+                  <span class="soft-label">Код 52806</span>
+                  <h2>Джиг-риг вольфрам Perekat Конус 5.2 г</h2>
+                  <p>3 шт, інтернет-магазин + 2 точки самовивозу.</p>
+                  <div class="price-row">
+                    <b>149 грн</b>
+                    <button type="button" data-add-cart>+</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="catalog-card">
+                <span class="product-shot shot-hook"></span>
+                <div>
+                  <span class="soft-label">Код 53488</span>
+                  <h2>Офсетний гачок Decoy Worm 11</h2>
+                  <p>Пачка 9 шт, для силіконових приманок.</p>
+                  <div class="price-row">
+                    <b>185 грн</b>
+                    <button type="button" data-add-cart>+</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="catalog-card">
+                <span class="product-shot shot-line"></span>
+                <div>
+                  <span class="soft-label">Код 73018</span>
+                  <h2>Шнур X-Braid Upgrade 0.6 PE</h2>
+                  <p>Є в інтернет-магазині, мало на складі Вокзал.</p>
+                  <div class="price-row">
+                    <b>615 грн</b>
+                    <button type="button" data-add-cart>+</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="screen active" data-screen="orders" data-title="Замовлення" aria-label="Замовлення">
+            <div class="scroll-area">
+              <div class="section-line top-line">
+                <h2>Мої замовлення</h2>
+                <button class="pill-button" type="button" data-screen-target="cart">
+                  <svg aria-hidden="true"><use href="#icon-cart"></use></svg>
+                  Кошик
+                </button>
+              </div>
+
+              <article class="order-card featured">
+                <div class="order-top">
+                  <span class="status-pill teal">В дорозі</span>
+                  <span>№ PK-5842</span>
+                </div>
+
+                <h2>Замовлення на 2 070 грн</h2>
+                <p>Джиг-риг, шнур, котушка та набір гачків</p>
+
+                <div class="thumb-row" aria-label="Товари в замовленні">
+                  <span class="product-shot shot-lure"></span>
+                  <span class="product-shot shot-line"></span>
+                  <span class="product-shot shot-reel"></span>
+                </div>
+
+                <ol class="timeline">
+                  <li class="done">
+                    <strong>Оплачено онлайн</strong>
+                    <span>Сьогодні, 10:14</span>
+                  </li>
+                  <li class="done">
+                    <strong>Зібрано на складі</strong>
+                    <span>Сьогодні, 12:20</span>
+                  </li>
+                  <li class="current">
+                    <strong>Передано кур'єру</strong>
+                    <span>Доставка завтра, 10:00-12:00</span>
+                  </li>
+                  <li>
+                    <strong>Отримано клієнтом</strong>
+                    <span>Після підтвердження</span>
+                  </li>
+                </ol>
+              </article>
+
+              <article class="order-card compact">
+                <div>
+                  <span class="status-pill amber">Очікує оплати</span>
+                  <h3>Кошик на 1 300 грн</h3>
+                  <p>Вудилище та флюорокарбон</p>
+                </div>
+                <strong>+65 бонусів</strong>
+              </article>
+
+              <article class="order-card compact">
+                <div>
+                  <span class="status-pill green">Доставлено</span>
+                  <h3>Замовлення #PK-5716</h3>
+                  <p>Силікон, гачки та поводки</p>
+                </div>
+                <strong>545 грн</strong>
+              </article>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="chat" data-title="Чат" aria-label="Чат">
+            <div class="scroll-area">
+              <article class="chat-card">
+                <span class="support-avatar">P</span>
+                <h2>Підтримка Перекат</h2>
+                <p>Допоможемо підібрати снасті, уточнити залишки або змінити доставку.</p>
+                <button class="primary-button" type="button">Написати</button>
+              </article>
+
+              <div class="message-list">
+                <div class="message incoming">Ваше замовлення PK-5842 вже передано кур'єру.</div>
+                <div class="message outgoing">Підкажіть, будь ласка, орієнтовний час доставки?</div>
+                <div class="message incoming">Завтра з 10:00 до 12:00. Кур'єр попередньо зателефонує.</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="profile" data-title="Профіль" aria-label="Профіль">
+            <div class="scroll-area">
+              <article class="profile-card">
+                <span class="profile-avatar">OK</span>
+                <h2>Олена К.</h2>
+                <p>Роздрібний клієнт</p>
+                <div class="profile-stats">
+                  <span><b>7%</b><small>знижка</small></span>
+                  <span><b>12</b><small>замовлень</small></span>
+                  <span><b>860</b><small>бонусів</small></span>
+                </div>
+              </article>
+
+              <nav class="profile-menu" aria-label="Меню профілю">
+                <button type="button">
+                  <svg aria-hidden="true"><use href="#icon-receipt"></use></svg>
+                  <span>Історія замовлень</span>
+                  <svg aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </button>
+                <button type="button">
+                  <svg aria-hidden="true"><use href="#icon-location"></use></svg>
+                  <span>Адреси та самовивіз</span>
+                  <svg aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </button>
+                <button type="button">
+                  <svg aria-hidden="true"><use href="#icon-user"></use></svg>
+                  <span>Контакти клієнта</span>
+                  <svg aria-hidden="true"><use href="#icon-chevron"></use></svg>
+                </button>
+              </nav>
+            </div>
+          </section>
+
+          <section class="screen" data-screen="cart" data-title="Кошик" aria-label="Кошик">
+            <div class="scroll-area cart-area">
+              <article class="cart-item">
+                <span class="product-shot shot-lure"></span>
+                <div>
+                  <h2>Джиг-риг Perekat Конус 5.2 г</h2>
+                  <p>1 шт</p>
+                </div>
+                <strong>149 грн</strong>
+              </article>
+
+              <article class="cart-item">
+                <span class="product-shot shot-line"></span>
+                <div>
+                  <h2>Шнур X-Braid Upgrade 0.6 PE</h2>
+                  <p>1 шт</p>
+                </div>
+                <strong>615 грн</strong>
+              </article>
+
+              <article class="checkout-card">
+                <h2>Оформлення</h2>
+                <label>
+                  <span>Отримання</span>
+                  <select>
+                    <option>Самовивіз, Хмельницьке шосе</option>
+                    <option>Самовивіз, Вокзал</option>
+                    <option>Нова пошта</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Телефон</span>
+                  <input type="tel" value="+380 67 000 00 00" />
+                </label>
+              </article>
+            </div>
+
+            <div class="checkout-bar">
+              <div>
+                <span>Разом</span>
+                <strong>764 грн</strong>
+              </div>
+              <button class="primary-button" type="button" data-confirm-order>Оформити</button>
+            </div>
+          </section>
+        </div>
+
+        <nav class="bottom-nav" aria-label="Головна навігація">
+          <button type="button" data-screen-target="store">
+            <svg aria-hidden="true"><use href="#icon-shop"></use></svg>
+            <span>Магазин</span>
+          </button>
+          <button type="button" data-screen-target="catalog">
+            <svg aria-hidden="true"><use href="#icon-list"></use></svg>
+            <span>Каталог</span>
+          </button>
+          <button class="active" type="button" data-screen-target="orders">
+            <svg aria-hidden="true"><use href="#icon-receipt"></use></svg>
+            <span>Замовлення</span>
+          </button>
+          <button type="button" data-screen-target="chat">
+            <svg aria-hidden="true"><use href="#icon-chat"></use></svg>
+            <span>Чат</span>
+          </button>
+          <button type="button" data-screen-target="profile">
+            <svg aria-hidden="true"><use href="#icon-user"></use></svg>
+            <span>Профіль</span>
+          </button>
+        </nav>
+      </section>
+    </main>
+
+    <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-cart" viewBox="0 0 24 24">
+        <path d="M6 6h15l-1.5 8.4a2 2 0 0 1-2 1.6H8.4a2 2 0 0 1-2-1.7L5 3H2" />
+        <circle cx="9" cy="20" r="1.2" />
+        <circle cx="18" cy="20" r="1.2" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <path d="m20 20-4.2-4.2M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z" />
+      </symbol>
+      <symbol id="icon-shop" viewBox="0 0 24 24">
+        <path d="M4 10h16l-1-5H5l-1 5Zm1 0v10h14V10M9 20v-6h6v6" />
+      </symbol>
+      <symbol id="icon-list" viewBox="0 0 24 24">
+        <path d="M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0" />
+      </symbol>
+      <symbol id="icon-receipt" viewBox="0 0 24 24">
+        <path d="M7 3h10v18l-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2V3Zm3 5h4m-4 4h4m-4 4h3" />
+      </symbol>
+      <symbol id="icon-chat" viewBox="0 0 24 24">
+        <path d="M5 5h14v10H9l-4 4V5Z" />
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21a8 8 0 0 1 16 0" />
+      </symbol>
+      <symbol id="icon-location" viewBox="0 0 24 24">
+        <path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0Z" />
+        <circle cx="12" cy="10" r="2.2" />
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <path d="m9 18 6-6-6-6" />
+      </symbol>
+    </svg>
+
+    <script src="app.js"></script>
+  </body>
+</html>
